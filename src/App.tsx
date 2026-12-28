@@ -1,14 +1,27 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Layout from './components/layout/Layout';
+import HomePage from './pages/HomePage';
+import FridgeListPage from './pages/FridgeListPage';
+import StoredTablePage from './pages/StoredTablePage';
+import ItemDetailPage from './pages/ItemDetailPage';
+import ItemCreatePage from './pages/ItemCreatePage';
+import ItemEditPage from './pages/ItemEditPage';
+import NotFoundPage from './pages/NotFoundPage';
+
 export default function App() {
   return (
-    <main
-      style={{
-        maxWidth: 'var(--max-width)',
-        margin: '0 auto',
-        padding: '2rem 1rem',
-      }}
-    >
-      <h1>디지털 냉장고</h1>
-      <p>Step 1 초기 세팅 완료 — React · TypeScript · CSS Modules 준비됨</p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/items" element={<FridgeListPage />} />
+          <Route path="/table" element={<StoredTablePage />} />
+          <Route path="/items/new" element={<ItemCreatePage />} />
+          <Route path="/items/:id" element={<ItemDetailPage />} />
+          <Route path="/items/:id/edit" element={<ItemEditPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
