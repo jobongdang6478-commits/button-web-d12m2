@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
@@ -7,12 +8,15 @@ import ErrorState from '../components/common/ErrorState';
 import Loading from '../components/common/Loading';
 import { useFridgeItemDetail } from '../hooks/useFridgeItemDetail';
 import { formatDateDisplay, formatElapsedLabel } from '../lib/dateUtils';
+import { deleteFridgeItem } from '../lib/fridgeApi';
 import styles from './ItemDetailPage.module.css';
 
 export default function ItemDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { item, loading, error, refetch } = useFridgeItemDetail(id);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   if (loading) {
     return <Loading message="식품 상세 정보를 불러오는 중입니다..." />;
@@ -38,13 +42,47 @@ export default function ItemDetailPage() {
     );
   }
 
+  const handleDelete = async () => {
+    if (isDeleting) return;
+    const confirmed = window.confirm(
+      `'${item.name}' 식품을 냉장고에서 삭제하시겠습니까?`,
+    );
+    if (!confirmed) return;
+
+    setIsDeleting(true);
+    setDeleteError(null);
+    try {
+      await deleteFridgeItem(item.id);
+      navigate('/items', { replace: true });
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : '삭제에 실패했습니다. 다시 시도해 주세요.';
+      setDeleteError(message);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   return (
     <section className={styles.container}>
       <div className={styles.backRow}>
-        <Button variant="ghost" size="sm" onClick={() => navigate('/items')}>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => navigate('/items')}
+          disabled={isDeleting}
+        >
           ← 목록으로 돌아가기
         </Button>
       </div>
+
+      {deleteError && (
+        <div className={styles.deleteError} role="alert">
+          {deleteError}
+        </div>
+      )}
 
       <Card
         title={item.name}
@@ -62,10 +100,18 @@ export default function ItemDetailPage() {
         footer={
           <div className={styles.footerActions}>
             <Button
-              variant="primary"
+              variant="secondary"
               onClick={() => navigate(`/items/${item.id}/edit`)}
+              disabled={isDeleting}
             >
               수정하기
+            </Button>
+            <Button
+              variant="danger"
+              onClick={handleDelete}
+              isLoading={isDeleting}
+            >
+              삭제하기
             </Button>
           </div>
         }

@@ -11,6 +11,16 @@
   justify-content: flex-start;
 }
 
+.deleteError {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #fecaca;
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
 .infoList {
   margin: 0;
   display: grid;
@@ -35,4 +45,5 @@
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
