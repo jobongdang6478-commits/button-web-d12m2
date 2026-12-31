@@ -3,7 +3,7 @@
 냉장·냉동실에 어떤 식품이 얼마나 들어 있는지, 언제 넣어 두었는지 한눈에 확인하는 웹 애플리케이션입니다.  
 마트에서 **"집에 대파가 남아 있었나?"** 고민할 때 바로 찾아보고, 냉동실 구석의 **닭가슴살**처럼 오래 보관 중인 식품을 먼저 꺼내 먹을 수 있도록 만들었습니다.
 
-- **배포 URL**: 여기에_발급된_Vercel_URL_입력
+- **배포 URL**: https://button-web-d12m2.vercel.app 
 - **GitHub 저장소**: https://github.com/jobongdang6478-commits/button-web-d12m2
 - **기술 스택**: React · TypeScript · Vite · React Router · CSS Modules · Supabase · Vercel
 
@@ -222,22 +222,26 @@ npm run build
 > 배포된 사이트(Vercel)에서 각 기능을 직접 실행한 화면입니다. (`docs/images/` 폴더에 소문자 `.png` 파일명으로 저장해 연결합니다.)
 
 ### 1) 홈 현황 요약 (`/`)
-![홈 현황 요약 화면](./docs/images/01-home.png)
+![홈 현황 요약 화면](./images/01-home.png)
 
 ### 2) 냉장고 목록 · 검색 · 필터 · 정렬 (`/items`)
-![냉장고 목록 및 검색 필터 화면](./docs/images/02-list-filter.png)
+![냉장고 목록 및 검색 필터 화면](./images/02-list-filter.png)
 
 ### 3) 보관 기간 정리 표 (`/table`)
-![보관 기간 정리 표 화면](./docs/images/03-stored-table.png)
+![보관 기간 정리 표 화면](./images/03-stored-table.png)
 
 ### 4) 식품 등록 및 유효성 검증 (`/items/new`)
-![식품 등록 및 유효성 검증 화면](./docs/images/04-create-validation.png)
+![식품 등록 및 유효성 검증 화면](./images/04-create-validation.png)
 
 ### 5) 식품 상세 조회 및 삭제 (`/items/:id`)
-![식품 상세 조회 및 삭제 화면](./docs/images/05-detail-delete.png)
+![식품 상세 조회 및 삭제 화면](./images/05-detail-delete.png)
 
 ### 6) 식품 정보 수정 (`/items/:id/edit`)
-![식품 수정 화면](./docs/images/06-edit.png)
+![식품 수정 화면](./images/06-edit.png)
 
-### 7) 예외 상태 및 404 안내 (`/items/invalid-id`, `/wrong-page`)
-![예외 상태 및 404 화면](./docs/images/07-error-notfound.png)
+### 7) 예외 상태 및 404 안내 (`/items/invalid-id`)
+![예외 상태 및 404 화면](./images/07-error-notfound.png)
+
+
+### 8) 예외 상태 및 404 안내 (/wrong-page`)
+![예외 상태 및 404 화면](./images/08-wrong-page.png)
